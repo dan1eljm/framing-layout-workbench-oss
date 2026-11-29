@@ -1,0 +1,17 @@
+.venv/
+.workbench/
+__pycache__/
+*.pyc
+.env
+*.sqlite3
+*.sqlite3-*
+*.pdf
+*.bundle
+*.pem
+*.key
+siwc/
+audit-*.json
+.env.*
+!.env.example
+
+fictional-live-check/

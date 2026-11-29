@@ -1,0 +1,29 @@
+CREATE TABLE projects (
+ id TEXT PRIMARY KEY, name TEXT NOT NULL, building TEXT NOT NULL, level TEXT NOT NULL,
+ job TEXT NOT NULL, location TEXT NOT NULL, demo INTEGER NOT NULL DEFAULT 0,
+ archived INTEGER NOT NULL DEFAULT 0, created TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE documents (
+ id TEXT PRIMARY KEY, project TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+ name TEXT NOT NULL, revision TEXT NOT NULL, sha256 TEXT NOT NULL, pages INTEGER NOT NULL,
+ inventory TEXT NOT NULL, discipline TEXT NOT NULL, sheet TEXT NOT NULL,
+ UNIQUE(project, sha256, revision)
+);
+CREATE TABLE jobs (
+ project TEXT PRIMARY KEY REFERENCES projects(id) ON DELETE CASCADE,
+ state TEXT NOT NULL, stage INTEGER NOT NULL DEFAULT 0, inputs TEXT NOT NULL,
+ proposal TEXT, alerts TEXT NOT NULL DEFAULT '[]'
+);
+CREATE TABLE checkpoints (
+ project TEXT REFERENCES projects(id) ON DELETE CASCADE, stage INTEGER, payload TEXT NOT NULL,
+ created TEXT DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY(project,stage)
+);
+CREATE TABLE progress (
+ project TEXT REFERENCES projects(id) ON DELETE CASCADE, step TEXT,
+ note TEXT NOT NULL, observed TEXT NOT NULL, PRIMARY KEY(project,step)
+);
+CREATE TABLE audit (
+ id INTEGER PRIMARY KEY, project TEXT REFERENCES projects(id) ON DELETE CASCADE,
+ event TEXT NOT NULL, detail TEXT NOT NULL, created TEXT DEFAULT CURRENT_TIMESTAMP
+);
+PRAGMA user_version=1;
